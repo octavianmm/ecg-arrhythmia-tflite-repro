@@ -18,7 +18,6 @@ env/
 
 # Large experiment artifacts
 data/
-runs/
 artifacts/
 *.keras
 *.h5
@@ -28,3 +27,11 @@ artifacts/
 
 # Logs
 *.log
+
+# Keep only curated, shareable checkpoints under runs/
+runs/*
+!runs/README.md
+!runs/sveb_cascade_best_locked/
+!runs/sveb_cascade_best_locked/**
+!runs/sveb_cascade_opt_push2_locked/
+!runs/sveb_cascade_opt_push2_locked/**

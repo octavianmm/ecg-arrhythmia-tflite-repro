@@ -1,0 +1,104 @@
+{
+  "timestamp_utc": "2026-02-23T10:34:59.737602+00:00",
+  "args": {
+    "physionet_root": "/Users/octavian/work/ENFIELD/repro_sensors_23_01365/data/physionet",
+    "cache_dir": "/Users/octavian/work/ENFIELD/repro_sensors_23_01365/data/cache",
+    "output_dir": "/Users/octavian/work/ENFIELD/repro_sensors_23_01365/runs/sveb_cascade_opt_push2",
+    "seed": 42,
+    "target_fs": 128,
+    "segment_len": 64,
+    "epochs_base": 120,
+    "epochs_gate": 80,
+    "batch_size": 512,
+    "patience": 20,
+    "val_strategy": "random_records",
+    "val_fraction": 0.2,
+    "base_class_weight_scale": 0.2,
+    "target_sveb_precision": 0.92,
+    "min_sveb_recall": 0.1,
+    "threshold_objective": "pooled",
+    "feasible_priority": "recall_first",
+    "base_sveb_thresholds": "0.30,0.40,0.50,0.60,0.70,0.80,0.90,0.95,0.97,0.99",
+    "gate_thresholds": "0.30,0.40,0.50,0.60,0.70,0.80,0.90,0.95,0.97,0.99",
+    "sveb_margin_thresholds": "0.00,0.05,0.10,0.15,0.20,0.25,0.30",
+    "hard_negative_threshold": 0.35,
+    "hard_negative_multiplier": 4,
+    "temporal_majority": false,
+    "gate_loss_type": "asymmetric",
+    "gate_alpha_pos": 0.65,
+    "gate_focal_gamma": 2.0,
+    "gate_asym_gamma_pos": 0.0,
+    "gate_asym_gamma_neg": 5.0,
+    "gate_asym_clip": 0.05,
+    "save_models": true,
+    "load_base_model": null,
+    "load_gate_model": null,
+    "verbose_fit": 0
+  },
+  "dataset_counts": {
+    "train": 40245,
+    "val": 10310,
+    "test": 49273,
+    "hard_negative_count": 10759
+  },
+  "threshold_objective": "pooled",
+  "feasible_priority": "recall_first",
+  "base_test_metrics": {
+    "accuracy": 0.9377955472571186,
+    "macro_precision": 0.760658646816935,
+    "macro_recall_sensitivity": 0.9456372124082133,
+    "macro_f1": 0.8159903254173365,
+    "per_class": {
+      "N": {
+        "precision": 0.9978790581089875,
+        "recall_sensitivity": 0.9363381428377584,
+        "f1": 0.9661295779906428
+      },
+      "SVEB": {
+        "precision": 0.4057262569832402,
+        "recall_sensitivity": 0.9493464052287581,
+        "f1": 0.5684931506849316
+      },
+      "VEB": {
+        "precision": 0.8783706253585771,
+        "recall_sensitivity": 0.9512270891581236,
+        "f1": 0.9133482475764355
+      }
+    }
+  },
+  "tuned_params": {
+    "base_thr": 0.8,
+    "gate_thr": 0.3,
+    "sveb_margin": 0.0,
+    "precision": 0.9493243243243243,
+    "recall": 0.7298701298701299,
+    "f1": 0.8252569750367107
+  },
+  "tuned_test_metrics": {
+    "accuracy": 0.9567511618939378,
+    "macro_precision": 0.7976794687042492,
+    "macro_recall_sensitivity": 0.8902909633373589,
+    "macro_f1": 0.8389804974741906,
+    "per_class": {
+      "N": {
+        "precision": 0.989237335312674,
+        "recall_sensitivity": 0.9644940974263875,
+        "f1": 0.9767090346959808
+      },
+      "SVEB": {
+        "precision": 0.6074209803023363,
+        "recall_sensitivity": 0.7222222222222222,
+        "f1": 0.6598656382184623
+      },
+      "VEB": {
+        "precision": 0.7963800904977375,
+        "recall_sensitivity": 0.9841565703634669,
+        "f1": 0.8803668195081283
+      }
+    }
+  },
+  "artifacts": {
+    "base_model": "/Users/octavian/work/ENFIELD/repro_sensors_23_01365/runs/sveb_cascade_opt_push2/base_model.keras",
+    "gate_model": "/Users/octavian/work/ENFIELD/repro_sensors_23_01365/runs/sveb_cascade_opt_push2/gate_model.keras"
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "timestamp_utc": "2026-02-23T10:24:58.942681+00:00",
+  "args": {
+    "physionet_root": "repro_sensors_23_01365/data/physionet",
+    "cache_dir": "repro_sensors_23_01365/data/cache",
+    "output_dir": "repro_sensors_23_01365/runs/sveb_cascade_best_locked",
+    "seed": 42,
+    "target_fs": 128,
+    "segment_len": 64,
+    "epochs_base": 120,
+    "epochs_gate": 80,
+    "batch_size": 512,
+    "patience": 20,
+    "val_strategy": "random_records",
+    "val_fraction": 0.2,
+    "base_class_weight_scale": 0.2,
+    "target_sveb_precision": 0.9,
+    "min_sveb_recall": 0.05,
+    "base_sveb_thresholds": "0.30,0.40,0.50,0.60,0.70,0.80,0.90,0.95,0.97,0.99",
+    "gate_thresholds": "0.30,0.40,0.50,0.60,0.70,0.80,0.90,0.95,0.97,0.99",
+    "sveb_margin_thresholds": "0.00,0.05,0.10,0.15,0.20",
+    "hard_negative_threshold": 0.4,
+    "hard_negative_multiplier": 3,
+    "temporal_majority": false,
+    "gate_loss_type": "asymmetric",
+    "gate_alpha_pos": 0.7,
+    "gate_focal_gamma": 2.0,
+    "gate_asym_gamma_pos": 0.0,
+    "gate_asym_gamma_neg": 4.0,
+    "gate_asym_clip": 0.05,
+    "save_models": true,
+    "verbose_fit": 0
+  },
+  "dataset_counts": {
+    "train": 40245,
+    "val": 10310,
+    "test": 49273,
+    "hard_negative_count": 5498
+  },
+  "base_test_metrics": {
+    "accuracy": 0.9377955472571186,
+    "macro_precision": 0.760658646816935,
+    "macro_recall_sensitivity": 0.9456372124082133,
+    "macro_f1": 0.8159903254173365,
+    "per_class": {
+      "N": {
+        "precision": 0.9978790581089875,
+        "recall_sensitivity": 0.9363381428377584,
+        "f1": 0.9661295779906428
+      },
+      "SVEB": {
+        "precision": 0.4057262569832402,
+        "recall_sensitivity": 0.9493464052287581,
+        "f1": 0.5684931506849316
+      },
+      "VEB": {
+        "precision": 0.8783706253585771,
+        "recall_sensitivity": 0.9512270891581236,
+        "f1": 0.9133482475764355
+      }
+    }
+  },
+  "tuned_params": {
+    "base_thr": 0.7,
+    "gate_thr": 0.3,
+    "sveb_margin": 0.0,
+    "precision": 0.9137931034482759,
+    "recall": 0.825974025974026,
+    "f1": 0.8676671214188267
+  },
+  "tuned_test_metrics": {
+    "accuracy": 0.9577862115154344,
+    "macro_precision": 0.7965208183581481,
+    "macro_recall_sensitivity": 0.9393576987024043,
+    "macro_f1": 0.8546697132824823,
+    "per_class": {
+      "N": {
+        "precision": 0.9955887183819043,
+        "recall_sensitivity": 0.9595639784703062,
+        "f1": 0.9772444608227002
+      },
+      "SVEB": {
+        "precision": 0.5733002832861189,
+        "recall_sensitivity": 0.8818082788671024,
+        "f1": 0.6948497854077254
+      },
+      "VEB": {
+        "precision": 0.8206734534064213,
+        "recall_sensitivity": 0.9767008387698043,
+        "f1": 0.8919148936170213
+      }
+    }
+  },
+  "artifacts": {
+    "base_model": "repro_sensors_23_01365/runs/sveb_cascade_best_locked/base_model.keras",
+    "gate_model": "repro_sensors_23_01365/runs/sveb_cascade_best_locked/gate_model.keras"
+  }
+}
