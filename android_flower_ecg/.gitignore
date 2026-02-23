@@ -1,0 +1,20 @@
+# Local Gradle caches/workdirs used during local builds
+.gradle-user/
+
+# Android local machine files
+client/.gradle/
+client/local.properties
+
+# Build outputs
+client/**/build/
+
+# Generated model/data assets (reproducible via scripts)
+client/app/src/main/assets/model/
+client/app/src/main/assets/data/
+
+# Temporary converter exports
+tflite_convertor/_tmp_*/
+
+# Python cache
+__pycache__/
+*.py[cod]

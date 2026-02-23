@@ -1,0 +1,119 @@
+apply plugin: 'com.google.protobuf'
+apply plugin: 'com.android.application'
+
+android {
+    compileSdkVersion 33
+
+    defaultConfig {
+        applicationId "flwr.android_client"
+        // API level 14+ is required for TLS since Google Play Services v10.2
+        minSdkVersion 24
+        targetSdkVersion 33
+        versionCode 1
+        versionName "1.0"
+    }
+    buildTypes {
+        debug { minifyEnabled false }
+        release {
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
+    }
+
+
+    dataBinding {
+        enabled = true
+    }
+
+
+    namespace 'flwr.android_client'
+    androidResources {
+        noCompress 'tflite'
+    }
+    lint {
+        disable 'GoogleAppIndexingWarning', 'HardcodedText', 'InvalidPackage'
+        textOutput file('stdout')
+        textReport true
+    }
+}
+
+def grpc_version = '1.43.0'
+
+protobuf {
+    protoc { artifact = 'com.google.protobuf:protoc:3.17.3' }
+    plugins {
+        grpc { artifact = "io.grpc:protoc-gen-grpc-java:$grpc_version"
+        }
+    }
+    generateProtoTasks {
+        all().each { task ->
+            task.builtins {
+                java { option 'lite' }
+            }
+            task.plugins {
+                grpc { // Options added to --grpc_out
+                    option 'lite' }
+            }
+        }
+    }
+}
+
+dependencies {
+    def tf_lite_version = '2.14.0'
+
+    implementation 'androidx.appcompat:appcompat:1.6.0'
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.work:work-runtime:2.8.1'
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test:runner:1.5.2'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+    implementation project(path: ':transfer_api')
+
+    implementation "org.tensorflow:tensorflow-lite:${tf_lite_version}"
+    // This dependency adds the necessary TF op support.
+    implementation "org.tensorflow:tensorflow-lite-select-tf-ops:${tf_lite_version}"
+
+    implementation "io.grpc:grpc-okhttp:$grpc_version"
+    implementation "io.grpc:grpc-protobuf-lite:$grpc_version"
+    implementation "io.grpc:grpc-stub:$grpc_version"
+    implementation 'javax.annotation:javax.annotation-api:1.3.2'
+
+    def lifecycle_version = '2.2.0'
+    implementation "androidx.lifecycle:lifecycle-extensions:$lifecycle_version"
+    implementation "androidx.lifecycle:lifecycle-common-java8:$lifecycle_version"
+
+    implementation 'com.google.android.material:material:1.7.0'
+    implementation 'com.google.protobuf:protobuf-javalite:3.17.3'
+
+}
+
+task verifyEcgAssets(type: DefaultTask) {
+    doLast {
+        def requiredFiles = [
+                'src/main/assets/model/initialize.tflite',
+                'src/main/assets/model/bottleneck.tflite',
+                'src/main/assets/model/train_head.tflite',
+                'src/main/assets/model/inference.tflite',
+                'src/main/assets/model/optimizer.tflite',
+                'src/main/assets/data/partition_0_train.bin',
+                'src/main/assets/data/partition_0_test.bin'
+        ]
+        requiredFiles.each { rel ->
+            if (!file(rel).exists()) {
+                throw new GradleException(
+                        "Missing asset '${rel}'. " +
+                        "Generate assets with:\n" +
+                        "python ../../tflite_convertor/convert_to_tflite.py --clean_output\n" +
+                        "python ../../prepare_ecg_partitions.py --clean_existing_partitions"
+                )
+            }
+        }
+    }
+}
+
+preBuild.dependsOn verifyEcgAssets
