@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Large experiment artifacts
+data/
+runs/
+artifacts/
+*.keras
+*.h5
+*.tflite
+*.zip
+*.npz
+
+# Logs
+*.log
